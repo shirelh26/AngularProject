@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap');
+
+.page-wrapper {
+    height: 100vh;
+    width: 100%;
+    background: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070') center/cover no-repeat;
+    font-family: 'Assistant', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: rtl;
+}
+
+.auth-overlay {
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 32px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.header h1 {
+    color: #00796b;
+    font-size: 2.4rem;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -1px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: default;
+    display: inline-block;
+}
+
+.header h1:hover {
+    transform: scale(1.1);
+    color: #00acc1;
+    text-shadow: 0 10px 20px rgba(0, 121, 107, 0.2);
+}
+
+.header p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    transition: all 0.4s ease;
+    cursor: default;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.header p::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 4px;
+    bottom: 0;
+    left: 50%;
+    background: linear-gradient(90deg, #009688, #4fc3f7);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+
+/* כאן אנחנו קובעים שהפס יפתח רק ל-40% מאורך המשפט */
+.header:hover p::after {
+    width: 45%;
+    /* הקטנו מ-80% ל-40% כדי שיהיה קצר ואלגנטי */
+}
+
+/* שאר הקוד נשאר אותו דבר */
+.header:hover p {
+    transform: translateY(-2px) scale(1.05);
+    color: #00796b;
+    opacity: 1;
+}
+
+.input-field {
+    margin-bottom: 22px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-field label {
+    font-weight: 600;
+    color: #00796b;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    margin-right: 4px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    transform-origin: right;
+}
+
+.input-field:hover label {
+    transform: scale(1.1);
+    color: #00acc1;
+    letter-spacing: 0.5px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+input:hover {
+    border-color: #4fc3f7;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+input:focus {
+    border-color: #009688;
+    outline: none;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0, 150, 136, 0.15);
+    transform: translateY(-1px);
+}
+
+.password-group {
+    position: relative;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.eye-toggle {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    color: #4fc3f7;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+
+.eye-toggle:hover {
+    color: #009688;
+    transform: translateY(-50%) scale(1.3);
+}
+
+.eye-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #009688 0%, #00acc1 100%);
+    color: white;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 150, 136, 0.25);
+    margin-top: 10px;
+}
+
+.main-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(0, 150, 136, 0.35);
+    filter: brightness(1.1);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 150, 136, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 150, 136, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 150, 136, 0);
+    }
+}
+
+.main-btn:active {
+    transform: translateY(0);
+}
+
+.main-btn:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 6px;
+    margin-right: 4px;
+    font-weight: 500;
+    text-align: right;
+}
+
+.footer {
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding-top: 20px;
+}
+
+.footer p {
+    color: #546e7a;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.footer:hover p {
+    color: #263238;
+}
+
+.footer a {
+    color: #00796b;
+    text-decoration: none;
+    font-weight: 700;
+    position: relative;
+    padding: 2px 5px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: #00acc1;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.footer a:hover {
+    color: #00acc1;
+    transform: scale(1.1);
+}
+
+.footer a:hover::after {
+    width: 100%;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+}
+
+
+/* מבטיח שהכותרות יהיו אחת מעל השניה ומרכזיות */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* מוודא שכל כותרת בפני עצמה תופסת שורה */
+.header h1,
+.header p {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* .............................................................................. */
+.error-banner {
+    background-color: rgba(231, 76, 60, 0.1);
+    /* אדום עדין מאוד */
+    color: #e74c3c;
+    border-right: 4px solid #e74c3c;
+    /* פס בצד ימין (כי אנחנו ב-RTL) */
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: right;
+    animation: slideIn 0.3s ease-out;
+    /* אנימציית כניסה */
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ................................... */
+
+.main-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none !important;
+    /* מבטל את הריחוף */
+    box-shadow: none;
+}

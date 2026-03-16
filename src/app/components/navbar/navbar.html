@@ -1,0 +1,23 @@
+<nav class="navbar-container">
+  <div class="logo" routerLink="/home">TripPlanner</div>
+  
+  <ul class="nav-links">
+    <li><a routerLink="/home/all-trips" routerLinkActive="active">All Trips</a></li>
+    <li><a routerLink="/home/my-trips" routerLinkActive="active">My Trips</a></li>
+    
+    @if (auth.getCurrentUser()?.isAdmin) {
+      <li>
+        <a routerLink="/home/add-trip" class="admin-link" style="border: 1px solid #4db6ac;">
+          ➕ Add Trip
+        </a>
+      </li>
+    }
+  </ul>
+
+  @if (auth.getCurrentUser(); as user) {
+    <div class="user-section">
+      <span style="color: white; font-weight: 500;">Hello, <strong>{{ user.name }}</strong></span>
+      <button class="logout-btn" (click)="onLogout()">Logout</button>
+    </div>
+  }
+</nav>

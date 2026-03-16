@@ -1,0 +1,84 @@
+@if (trip; as t) {
+<div class="details-wrapper" dir="rtl">
+  
+  <div class="top-nav">
+    <button class="back-pill-btn" (click)="goBack()">
+      <i class="fas fa-chevron-right"></i>
+      <span>חזרה לכל הטיולים</span>
+    </button>
+  </div>
+
+  <div class="main-card glass">
+    <div class="image-side">
+      <img [src]="t.image" [alt]="t.name">
+    </div>
+
+    <div class="content-side">
+      <h1 class="trip-title">{{ t.name }}</h1>
+
+      <div class="info-section">
+        <div class="info-item">
+          <i class="fas fa-map-marker-alt icon"></i>
+          <span class="label">יעד:</span>
+          <span class="val">{{ t.destination }}</span>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-users icon"></i>
+          <span class="label">כבר נרשמו:</span>
+          <span class="val">{{ totalRegistered }} מטיילים</span>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-calendar-alt icon"></i>
+          <span class="label">תאריכים:</span>
+          <span class="val">{{ t.startDate | date:'dd/MM/yy' }} - {{ t.endDate | date:'dd/MM/yy' }}</span>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-shekel-sign icon"></i>
+          <span class="label">מחיר לאדם:</span>
+          <span class="val price-tag">₪{{ t.price }}</span>
+        </div>
+      </div>
+
+      <div class="description-box">
+        <h3>על הטיול</h3>
+        <p class="desc">{{ t.description }}</p>
+      </div>
+
+      <div class="action-zone">
+        @if (!showSuccessMessage && !isAlreadyBooked) {
+          <div class="booking-controls">
+            <div class="modern-input-group">
+              <label>כמות משתתפים</label>
+              <div class="input-wrapper">
+                <i class="fas fa-users-cog"></i>
+                <input type="number" [(ngModel)]="peopleCount" min="1" max="10">
+              </div>
+            </div>
+            
+            <button class="main-order-btn" (click)="book()">
+              הזמן עכשיו | <span class="total-price">₪{{ t.price * peopleCount }}</span>
+            </button>
+          </div>
+        } @else {
+          <div class="success-toast">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <strong>ההרשמה הצליחה!</strong>
+              <p>הטיול נוסף לרשימת ההזמנות שלך.</p>
+            </div>
+          </div>
+          
+          <div class="booked-status" style="margin-top: 15px;">
+             <p style="color: #00ffc3; text-align: center; font-weight: bold; margin: 0;">
+               <i class="fas fa-info-circle"></i> את/ה רשום/ה לטיול זה
+             </p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+}

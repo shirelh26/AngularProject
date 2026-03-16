@@ -1,0 +1,58 @@
+<div class="page-wrapper">
+  <div class="auth-overlay">
+    <div class="auth-card">
+      <div class="header">
+        <h1>המסע שלך מתחיל</h1>
+        <p>מלאי פרטים והצטרפי להרפתקה</p>
+      </div>
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+        <div class="input-field">
+          <label for="name">שם מלא:</label>
+          <input type="text" id="name" name="name" [(ngModel)]="newUser.name" placeholder="שם מלא" required
+            #nameModel="ngModel">
+          
+          @if (nameModel.invalid && nameModel.touched) {
+            <span class="error">חובה להזין שם מלא</span>
+          }
+        </div>
+
+        <div class="input-field">
+          <label for="email">כתובת אימייל:</label>
+          <input type="email" id="email" name="email" [(ngModel)]="newUser.email" placeholder="example@gmail.com"
+            required email pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$" #emailModel="ngModel">
+          
+          @if (emailModel.touched && emailModel.invalid) {
+            <span class="error">כתובת אימייל לא תקינה (חובה @ ונקודה)</span>
+          }
+        </div>
+
+        <div class="input-field password-group">
+          <label for="password">סיסמה:</label>
+          <div class="password-wrapper">
+            <input [type]="showPassword ? 'text' : 'password'" id="password" name="password"
+              [(ngModel)]="newUser.password" placeholder="לפחות 4 תווים" required minlength="4" #passModel="ngModel">
+            <button type="button" class="eye-toggle" (click)="togglePassword()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+
+          @if (passModel.invalid && (passModel.touched || passModel.dirty)) {
+            <span class="error">הסיסמה חייבת להכיל לפחות 4 תווים</span>
+          }
+        </div>
+
+        <button type="submit" class="main-btn" [disabled]="registerForm.invalid">
+          בואי נצא לדרך!
+        </button>
+      </form>
+
+      <div class="footer">
+        <p>כבר חברה? <a routerLink="/login">התחברי כאן</a></p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="page-wrapper">
+  <div class="auth-overlay">
+    <div class="auth-card">
+      <div class="header">
+        <h1>ברוכה הבאה!</h1>
+        <p>שמחים לראות אותך שוב</p>
+      </div>
+      <form (ngSubmit)="submitLogin()" #loginForm="ngForm">
+
+        <div class="input-field">
+          <label for="name">שם משתמש:</label>
+          <input type="text" id="name" name="name" [(ngModel)]="name" (input)="onInputChange()" placeholder="שם משתמש"
+            required #nameModel="ngModel">
+          @if (nameModel.invalid && nameModel.touched) {
+            <span class="error">חובה להזין שם משתמש</span>
+          }
+        </div>
+
+        <div class="input-field password-group">
+          <label for="password">סיסמה:</label>
+          <div class="password-wrapper">
+            <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" [(ngModel)]="password"
+              (input)="onInputChange()" placeholder="הזיני סיסמה" required #passModel="ngModel">
+            <button type="button" class="eye-toggle" (click)="togglePassword()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          @if (passModel.invalid && passModel.touched) {
+            <span class="error">חובה להזין סיסמה</span>
+          }
+        </div>
+
+        @if (errorMsg) {
+          <div class="error-banner">
+            <i class="fas fa-exclamation-circle"></i> {{ errorMsg }}
+          </div>
+        }
+
+        <button type="submit" class="main-btn" [disabled]="loginForm.invalid || !!errorMsg">
+          כניסה למערכת
+        </button>
+      </form>
+
+      <div class="footer">
+        <p>עוד לא רשומה? <a routerLink="/register">צרי חשבון חדש</a></p>
+      </div>
+    </div>
+  </div>
+</div>

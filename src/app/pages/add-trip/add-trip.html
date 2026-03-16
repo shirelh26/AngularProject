@@ -1,0 +1,45 @@
+<div class="add-trip-page" dir="rtl">
+  @if (trip) {
+    <div class="glass-form-container">
+      
+      <h2>{{ isEditMode ? 'עריכת טיול' : 'הוספת טיול' }}</h2>
+
+      <form (ngSubmit)="onSubmit()" #f="ngForm">
+        <div class="form-grid">
+          <div class="input-group">
+            <input type="text" [(ngModel)]="trip.name" name="name" required placeholder="שם הטיול">
+          </div>
+
+          <div class="input-group">
+            <input type="text" [(ngModel)]="trip.destination" name="destination" required placeholder="יעד">
+          </div>
+
+          <div class="input-group">
+            <label>תאריך התחלה</label>
+            <input type="date" [(ngModel)]="trip.startDate" name="startDate" required>
+          </div>
+
+          <div class="input-group">
+            <label>תאריך סיום</label>
+            <input type="date" [(ngModel)]="trip.endDate" name="endDate" required>
+          </div>
+
+          <div class="input-group">
+            <input type="number" [(ngModel)]="trip.price" name="price" required placeholder="מחיר (₪)">
+          </div>
+
+          <div class="input-group">
+            <input type="text" [(ngModel)]="trip.image" name="image" placeholder="URL תמונה">
+          </div>
+        </div>
+
+        <textarea [(ngModel)]="trip.description" name="description" required placeholder="ספרי קצת על הטיול..."></textarea>
+
+        <button type="submit" [disabled]="!f.valid" class="submit-btn">
+          {{ isEditMode ? 'עדכן שינויים' : 'פרסם טיול עכשיו' }}
+        </button>
+      </form>
+
+    </div>
+  }
+</div>

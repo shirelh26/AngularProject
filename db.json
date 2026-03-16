@@ -1,0 +1,187 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "ריקי לוי",
+      "email": "riki210110@gmail.com",
+      "password": "admin1234!",
+      "isAdmin": true
+    },
+    {
+      "id": "2",
+      "name": "Bob Smith",
+      "email": "bob@example.com",
+      "password": "bobpass",
+      "isAdmin": false
+    },
+    {
+      "id": "3",
+      "name": "Clara Brown",
+      "email": "clara@example.com",
+      "password": "clara321",
+      "isAdmin": false
+    },
+    {
+      "id": "4",
+      "name": "David Wilson",
+      "email": "david@example.com",
+      "password": "davidpass",
+      "isAdmin": false
+    },
+    {
+      "id": "4ba3",
+      "name": "יעל",
+      "email": "YAEL1234@GMAIL.COM",
+      "password": "1234",
+      "isAdmin": false
+    },
+    {
+      "id": "15cc",
+      "name": "תמר לוי",
+      "email": "TAMAR640@GMAIL.COM",
+      "password": "6409",
+      "isAdmin": false
+    },
+    {
+      "id": "84b1",
+      "name": "ירדן שלזינגר",
+      "email": "YARDEN38511@GMAIL.COM",
+      "password": "38511",
+      "isAdmin": false
+    }
+  ],
+  "trips": [
+    {
+      "id": "1",
+      "name": "Paris City Tour",
+      "destination": "Paris, France",
+      "image": "https://picsum.photos/id/10/600/400",
+      "price": 1500,
+      "startDate": "2026-03-15",
+      "endDate": "2026-03-20",
+      "description": "A beautiful tour in the city of lights.",
+      "registeredCount": 5
+    },
+    {
+      "id": "2",
+      "name": "London Highlights",
+      "destination": "London, UK",
+      "image": "https://picsum.photos/id/20/600/400",
+      "price": 1400,
+      "startDate": "2026-04-01",
+      "endDate": "2026-04-06",
+      "description": "Explore the historic streets of London.",
+      "registeredCount": 3
+    },
+    {
+      "id": "3",
+      "name": "Rome & Vatican",
+      "destination": "Rome, Italy",
+      "image": "https://picsum.photos/id/30/600/400",
+      "price": 1600,
+      "startDate": "2026-04-15",
+      "endDate": "2026-04-20",
+      "description": "The eternal city awaits you.",
+      "registeredCount": 8
+    },
+    {
+      "id": "4",
+      "name": "Barcelona & Beaches",
+      "destination": "Barcelona, Spain",
+      "startDate": "2026-05-05",
+      "endDate": "2026-05-10",
+      "price": 1550,
+      "description": "Enjoy Gaudi architecture, La Rambla, and Mediterranean beaches.",
+      "image": "https://picsum.photos/id/40/500/300",
+      "registeredCount": 12
+    },
+    {
+      "id": "5",
+      "name": "Amsterdam Canals",
+      "destination": "Amsterdam, Netherlands",
+      "startDate": "2026-05-20",
+      "endDate": "2026-05-25",
+      "price": 1300,
+      "description": "Canal cruises, Van Gogh Museum, and local markets.",
+      "image": "https://picsum.photos/id/50/500/300",
+      "registeredCount": 4
+    },
+    {
+      "id": "6",
+      "name": "Prague Old Town",
+      "destination": "Prague, Czech Republic",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-06",
+      "price": 1350,
+      "description": "Charles Bridge, Old Town Square, and Prague Castle.",
+      "image": "https://picsum.photos/id/60/500/300",
+      "registeredCount": 10
+    },
+    {
+      "id": "7",
+      "name": "Vienna Culture Tour",
+      "destination": "Vienna, Austria",
+      "startDate": "2026-06-10",
+      "endDate": "2026-06-15",
+      "price": 1450,
+      "description": "Visit Schönbrunn Palace, State Opera, and MuseumsQuartier.",
+      "image": "https://picsum.photos/id/70/500/300",
+      "registeredCount": 2
+    },
+    {
+      "id": "8",
+      "name": "Santorini Escape",
+      "destination": "Santorini, Greece",
+      "startDate": "2026-07-01",
+      "endDate": "2026-07-06",
+      "price": 1700,
+      "description": "Relax on volcanic beaches, explore Oia village and sunset cruises.",
+      "image": "https://picsum.photos/id/80/500/300",
+      "registeredCount": 15
+    },
+    {
+      "id": "10",
+      "name": "Istanbul Wonders",
+      "destination": "Istanbul, Turkey",
+      "startDate": "2026-08-01",
+      "endDate": "2026-08-06",
+      "price": 1500,
+      "description": "Hagia Sophia, Blue Mosque, and Bosphorus cruise.",
+      "image": "https://picsum.photos/id/90/500/300",
+      "registeredCount": 7
+    }
+  ],
+  "bookings": [
+    {
+      "id": "1",
+      "tripId": 1,
+      "userId": 1,
+      "people": 2
+    },
+    {
+      "id": "2",
+      "tripId": 2,
+      "userId": 3,
+      "people": 1
+    },
+    {
+      "id": "3",
+      "tripId": 3,
+      "userId": 1,
+      "people": 3
+    },
+    {
+      "id": "e0f0",
+      "tripId": 8,
+      "userId": "4ba3",
+      "people": 1
+    },
+    {
+      "id": "096d",
+      "tripId": 2,
+      "userId": "84b1",
+      "people": 14
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

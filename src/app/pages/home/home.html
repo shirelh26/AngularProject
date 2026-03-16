@@ -1,0 +1,34 @@
+<app-navbar></app-navbar>
+
+<main class="content-area">
+  @if (router.url === '/home') {
+    <div class="welcome-container">
+      <header class="hero-header">
+        <h1>Welcome to TripPlanner</h1>
+        
+        @if (auth.getCurrentUser(); as user) {
+          <p>Hello {{ user.name }}, let's plan your next adventure</p>
+        }
+      </header>
+      
+      <div class="action-grid">
+        <button routerLink="/home/all-trips" class="glass-card-wide">
+          <div class="icon-section">🌍</div>
+          <div class="text-section">
+            <h3>Discover Destinations</h3>
+            <p>Explore all the trips and attractions waiting for you</p>
+          </div>
+        </button>
+
+        <button routerLink="/home/my-trips" class="glass-card-wide">
+          <div class="icon-section">📝</div>
+          <div class="text-section">
+            <h3>My Trips</h3>
+            <p>Manage and track the trips you've already booked</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  }
+  <router-outlet></router-outlet>
+</main>

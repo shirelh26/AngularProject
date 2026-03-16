@@ -1,0 +1,133 @@
+.my-trips-container {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  color: white;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.subtitle {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+}
+
+.booking-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 25px;
+  margin-bottom: 15px;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+
+/* אפקט לחיצה על הכרטיס */
+.trip-info-area {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 25px;
+  cursor: pointer;
+}
+
+.booking-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(-5px);
+}
+
+.trip-preview {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 2;
+}
+
+.trip-thumb {
+  width: 110px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.trip-text h3 {
+  margin: 0;
+  color: #00ffc3;
+  font-size: 1.2rem;
+}
+
+.trip-desc {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin: 5px 0 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.booking-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.meta-item i {
+  color: #00ffc3;
+  margin-left: 8px;
+  width: 15px;
+}
+
+.btn-cancel {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-cancel:hover {
+  background-color: #ff1a1a;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px;
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.btn-primary {
+  display: inline-block;
+  margin-top: 15px;
+  background: #00ffc3;
+  color: #222;
+  padding: 8px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}

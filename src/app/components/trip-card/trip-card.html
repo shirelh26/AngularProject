@@ -1,0 +1,38 @@
+<div class="card">
+  <div class="card-image-wrapper">
+    <img [src]="trip.image" [alt]="trip.name" class="card-img">
+    <div class="price-overlay">
+      <span class="currency">₪</span>
+      <span class="amount">{{ trip.price }}</span>
+    </div>
+  </div>
+
+  <div class="card-content">
+    <div class="main-info">
+      <h3 class="trip-title">{{ trip.name }}</h3>
+      <p class="location-text">
+        <span class="icon">📍</span> {{ trip.destination }}
+      </p>
+    </div>
+
+    <div class="secondary-info">
+      <p class="date-range">
+        <span class="icon">📅</span> 
+        {{ trip.startDate | date:'dd/MM/yy' }} - {{ trip.endDate | date:'dd/MM/yy' }}
+      </p>
+    </div>
+
+    <div class="card-actions">
+      <button class="btn-primary-details" [routerLink]="['/home/trip-details', trip.id]">
+        לפרטים והרשמה
+      </button>
+
+      @if (auth.getCurrentUser()?.isAdmin) {
+        <div class="admin-tools">
+          <button class="tool-btn edit" (click)="onEdit()" title="עריכה">✏️</button>
+          <button class="tool-btn delete" (click)="onDelete()" title="מחיקה">🗑️</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

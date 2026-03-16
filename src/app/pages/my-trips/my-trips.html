@@ -1,0 +1,49 @@
+<div class="my-trips-container" dir="rtl">
+  <div class="header-section">
+    <h2>ההזמנות שלי</h2>
+    <p class="subtitle">לחצי על טיול כדי לצפות בפרטים המלאים שלו</p>
+  </div>
+
+  <div class="bookings-list">
+    @for (booking of myBookings; track booking.id) {
+      <div class="booking-card glass">
+        
+        <div class="trip-info-area" (click)="viewTrip(booking.tripId)">
+          @if (booking.tripDetails; as details) {
+            <div class="trip-preview">
+              <img [src]="details.image" [alt]="details.destination" class="trip-thumb">
+              <div class="trip-text">
+                <h3>{{ details.destination }}</h3>
+                <p class="trip-desc">{{ details.description }}</p>
+              </div>
+            </div>
+          }
+
+          <div class="booking-meta">
+            <div class="meta-item">
+              <i class="fas fa-users"></i>
+              <span>משתתפים: {{ booking.people }}</span>
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-hashtag"></i>
+              <span>קוד: {{ booking.id }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-cancel" (click)="$event.stopPropagation(); cancel(booking.id)">
+            <i class="fas fa-trash-alt"></i>
+            ביטול
+          </button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state glass">
+        <i class="fas fa-suitcase-rolling"></i>
+        <p>עדיין לא הזמנת טיולים.</p>
+        <a routerLink="/home/all-trips" class="btn-primary">חזרה לרשימה</a>
+      </div>
+    }
+  </div>
+</div>

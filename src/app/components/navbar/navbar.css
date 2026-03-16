@@ -1,0 +1,83 @@
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 50px; /* ריווח נדיב מהצדדים */
+  height: 80px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  
+  /* רקע כהה ושקוף במידה נכונה - בלי האפור המטושטש */
+  background: rgba(157, 147, 147, 0.5); 
+  backdrop-filter: blur(15px); /* אפקט זכוכית יוקרתי */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+/* עיצוב הקישורים ככפתורים מזמינים */
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 50px; /* צורת קפסולה */
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* הכפתור של הדף שאת נמצאת בו - לבן מלא ובולט */
+.nav-links a.active {
+  background: white;
+  color: black !important;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.welcome-msg {
+  color: white;
+  font-size: 1rem;
+}
+
+.logout-btn {
+  background: #ff4757; /* אדום חי וברור */
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #ff6b81;
+  box-shadow: 0 0 15px rgba(255, 71, 87, 0.4);
+}

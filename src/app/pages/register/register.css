@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap');
+
+.page-wrapper {
+  height: 100vh;
+  width: 100%;
+  background: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070') center/cover no-repeat;
+  font-family: 'Assistant', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+}
+
+.auth-overlay {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 32px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.header h1 {
+  color: #00796b;
+  font-size: 2.4rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.header p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+/* עיצוב הלייבלים המשופר */
+.input-field {
+  margin-bottom: 22px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-field label {
+  font-weight: 600;
+  color: #00796b;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  margin-right: 4px;
+  transition: 0.3s;
+}
+
+/* שדות קלט */
+input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #009688;
+  outline: none;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0, 150, 136, 0.15);
+  transform: translateY(-1px);
+}
+
+/* טיפול במבנה הסיסמה והעין */
+.password-group {
+  position: relative;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.eye-toggle {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: #4fc3f7;
+  /* צבע התכלת שאהבת */
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 10;
+}
+
+.eye-toggle:hover {
+  color: #009688;
+  transform: translateY(-50%) scale(1.3);
+  /* הגדלה מרשימה */
+}
+
+.eye-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* כפתור ראשי */
+.main-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #009688 0%, #00acc1 100%);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 150, 136, 0.25);
+  margin-top: 10px;
+}
+
+.main-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(0, 150, 136, 0.35);
+  filter: brightness(1.1);
+}
+
+.main-btn:active {
+  transform: translateY(0);
+}
+
+.main-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* שגיאות */
+.error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  display: block;
+  margin-top: 6px;
+  margin-right: 4px;
+  font-weight: 500;
+}
+
+/* פוטר */
+.footer {
+  margin-top: 25px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 20px;
+}
+
+.footer p {
+  font-size: 0.95rem;
+}
+
+.footer a {
+  color: #00796b;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  background: rgba(0, 150, 136, 0.1);
+  color: #004d40;
+}
+
+/* ביטול עין ברירת המחדל של הדפדפן */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* בחלק מהדפדפנים זה עשוי להופיע כך */
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+/* אפקט לכותרת בזמן מעבר עכבר */
+.header h1 {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* תנועה חלקה וקפיצית */
+  cursor: default;
+  display: inline-block;
+  /* חשוב כדי שהאנימציה תעבוד טוב */
+}
+
+.header h1:hover {
+  transform: scale(1.1);
+  /* הגדלה עדינה של 10% */
+  color: #00acc1;
+  /* שינוי גוון לטורקיז בהיר יותר שמתכתב עם הכפתור */
+  text-shadow: 0 10px 20px rgba(0, 121, 107, 0.2);
+  /* צל רך שנותן תחושת ציפה */
+}
+
+/* --- אפקטים של חיבור ואינטראקציה --- */
+
+/* 1. כותרת המשנה - גדילה עדינה ושינוי שקיפות */
+.header p {
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.header:hover p {
+  transform: translateY(-2px) scale(1.05);
+  /* עולה מעט למעלה וגדל */
+  color: #00796b;
+  /* משנה צבע לטורקיז של הכותרת */
+  opacity: 1;
+}
+
+/* 2. לייבלים (כמו "שם מלא") - אפקט ממוקד */
+.input-field label {
+  display: inline-block;
+  /* הכרחי כדי ש-transform יעבוד */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: right;
+  /* הגדילה תתחיל מהצד של הטקסט בעברית */
+}
+
+/* כשהעכבר מעל כל אזור השדה, הלייבל גדל */
+.input-field:hover label {
+  transform: scale(1.1);
+  color: #00acc1;
+  /* צבע חי יותר ב-Hover */
+  letter-spacing: 0.5px;
+}
+
+/* 3. שדרוג לשדות הקלט עצמם - שהמשתמש ירגיש "בבית" */
+input {
+  transition: all 0.3s ease;
+}
+
+input:hover {
+  border-color: #4fc3f7;
+  /* צבע התכלת של העין */
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* אפקט "פעימה" לכפתור כשעוברים עליו - מאוד נהוג היום */
+.main-btn:hover:not(:disabled) {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 150, 136, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 150, 136, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 150, 136, 0);
+  }
+}
+
+/* --- עיצוב הפוטר והקישור --- */
+
+.footer {
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+/* הטקסט הכללי של "כבר חברה?" */
+.footer p {
+  color: #546e7a;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+/* הקישור עצמו - "התחברי כאן" */
+.footer a {
+  color: #00796b;
+  text-decoration: none;
+  font-weight: 700;
+  position: relative;
+  padding: 2px 5px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* אפקט Hover לכל אזור הפוטר */
+.footer:hover p {
+  color: #263238;
+  /* הטקסט הופך לכהה וברור יותר */
+}
+
+/* אפקט מיוחד לקישור - קו תחתון שצומח מהמרכז */
+.footer a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: #00acc1;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.footer a:hover {
+  color: #00acc1;
+  transform: scale(1.1);
+  /* הגדלה עדינה של הקישור */
+}
+
+.footer a:hover::after {
+  width: 100%;
+  /* הקו נפרש לכל האורך */
+}
+
+/* כותרת המשנה - הפכנו אותה ל-block כדי שהפס יהיה אחיד */
+.header p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  transition: all 0.4s ease;
+  cursor: default;
+  position: relative;
+  display: block;
+  /* שינינו מ-inline-block ל-block */
+  padding-bottom: 10px;
+  width: fit-content;
+  /* שומר על הטקסט במרכז */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* הקו המשודרג - עכשיו הוא יהיה באורך קבוע ויפה */
+.header p::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  /* מתחיל מ-0 */
+  height: 4px;
+  /* עשינו אותו קצת יותר עבה ונוכח */
+  bottom: 0;
+  left: 50%;
+  background: linear-gradient(90deg, #009688, #4fc3f7);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateX(-50%);
+  border-radius: 4px;
+}
+
+/* האפקט במעבר עכבר - הפס נפתח ל-120% מהטקסט! */
+.header:hover p::after {
+  width: 120%;
+  /* זה הסוד - הוא יצא מעבר לגבולות הטקסט ויראה ארוך ויוקרתי */
+}
+
+.header:hover p {
+  transform: translateY(-2px) scale(1.02);
+  color: #00796b;
+}

@@ -1,0 +1,50 @@
+<div class="all-trips-container" dir="rtl">
+  <div class="header-section">
+    <h1>הטיולים המומלצים שלנו</h1>
+  </div>
+
+  <div class="toolbar-container glass">
+    <div class="filter-section">
+      <div class="input-group search">
+        <i class="fas fa-search"></i>
+        <input type="text" [(ngModel)]="searchText" (input)="applyFilters()" 
+               placeholder="חפשי יעד או שם...">
+      </div>
+      <div class="input-group price-limit">
+        <i class="fas fa-coins"></i>
+        <input type="number" [(ngModel)]="maxPrice" (input)="applyFilters()" 
+               placeholder="עד מחיר...">
+      </div>
+    </div>
+    
+    <div class="sort-section">
+      <div class="sort-item">
+        <label>מיון מחיר:</label>
+        <select [(ngModel)]="priceSortOrder" (change)="applyFilters()">
+          <option value="">ללא</option>
+          <option value="asc">מהזול ליקר ↑</option>
+          <option value="desc">מהיקר לזול ↓</option>
+        </select>
+      </div>
+
+      <div class="sort-item">
+        <label>מיון תאריך:</label>
+        <select [(ngModel)]="dateSortOrder" (change)="applyFilters()">
+          <option value="">ללא</option>
+          <option value="asc">מהקרוב לרחוק ↑</option>
+          <option value="desc">מהרחוק לקרוב ↓</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="trips-grid">
+    @for (t of filteredTrips; track t.id) {
+      <app-trip-card [trip]="t" (tripDeleted)="removeTripFromList($event)"></app-trip-card>
+    } @empty {
+      <div class="no-trips-message">
+        <p>לא נמצאו טיולים העונים על החיפוש שלך...</p>
+      </div>
+    }
+  </div>
+</div>
