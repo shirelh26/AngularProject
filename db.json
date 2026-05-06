@@ -48,6 +48,13 @@
       "email": "YARDEN38511@GMAIL.COM",
       "password": "38511",
       "isAdmin": false
+    },
+    {
+      "id": "67f4",
+      "name": "שיראל חסון",
+      "email": "sh0583237297@gmail.com",
+      "password": "123456",
+      "isAdmin": false
     }
   ],
   "trips": [

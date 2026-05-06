@@ -19,7 +19,7 @@ export const routes: Routes = [
       { path: 'my-trips', component: MyTripsComponent },
       { path: 'trip-details/:id', component: TripDetailsComponent },
       { path: 'add-trip', component: AddTripComponent },
-          { path: 'edit-trip/:id', component: AddTripComponent } 
+     { path: 'edit-trip/:id', component: AddTripComponent } 
 
     ]
   },
